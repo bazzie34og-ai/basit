@@ -1573,7 +1573,7 @@ function processView(focus){const sv=st.svc!==null?svc():S.services[0];let cur=s
  $('#pgo',d).onclick=e=>{e.preventDefault();d.classList.remove('on');history.replaceState(null,'',location.pathname+location.search);if(!$('#intro').classList.contains('gone'))$('#open').click()};
  if(focus==='reviews')setTimeout(()=>$('#rv',d).scrollIntoView({behavior:'smooth'}),150)}
 
-// ===== OWNER ALERTS: WhatsApp + SMS to the owner (netlify/functions/notify.mjs) =====
+// ===== OWNER ALERTS: WhatsApp to the owner (netlify/functions/notify.mjs) =====
 // Same wording as notify.mjs, used when the page sends WhatsApp itself (STUDIO.callmebot set)
 function alertText(d){const clip=(v,n=160)=>String(v??'').replace(/[\r\n]+/g,' ').replace(/<[^>]+>/g,'').slice(0,n).trim();
  const dur=s=>{s=Math.max(0,Math.round(+s||0));const m=Math.floor(s/60);return m?`${m}m ${String(s%60).padStart(2,'0')}s`:`${s}s`};
@@ -1586,13 +1586,13 @@ function alertText(d){const clip=(v,n=160)=>String(v??'').replace(/[\r\n]+/g,' '
  else if(d.kind==='visit'){L.push(nm+' · QUOTE PAGE OPENED',`${who}${d.phone?' · '+clip(d.phone,30):''}`,`Time on page: ${dur(d.secs)}`,`Got to: ${STEPS[d.step]||clip(d.step,30)||'opening screen'} (not booked)`,`Car: ${car}`,`Looking at: ${want}`);
   if(d.estimate)L.push(`Price shown: ${clip(d.estimate,40)}`);if(seen)L.push(`Viewed: ${seen}`);if(d.opened)L.push(`Tapped: ${clip(d.opened,200)}`)}
  else{L.push(`${nm} · ${clip(d.type||d.kind,40).toUpperCase()}`,`${who}${d.phone?' · '+clip(d.phone,30):''}`,`Car: ${car}`,`Wants: ${want}`);if(d.estimate)L.push(`Price shown: ${clip(d.estimate,40)}`);if(d.question)L.push(`Question: ${clip(d.question,200)}`);L.push(`Time on page: ${dur(d.secs)}`)}
- if(d.ref&&d.ref!=='direct')L.push(`From: ${clip(d.ref,60)}`);return L.join('\n')}
+ if(+d.opens>0)L.push(`This person has opened the page ${+d.opens}x`);if(d.ref&&d.ref!=='direct')L.push(`From: ${clip(d.ref,60)}`);return L.join('\n')}
 (function(){const URL_='/.netlify/functions/notify';let secs=0,sentAt=-1,sentStep='',seen=[],vid='';
- try{vid=localStorage.getItem('adn_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem('adn_vid',vid)}}catch(e){vid='s'+Math.random().toString(36).slice(2,10)}
+ let opens=1;try{vid=localStorage.getItem('adn_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem('adn_vid',vid)}opens=(+localStorage.getItem('adn_opens')||0)+1;localStorage.setItem('adn_opens',opens)}catch(e){vid='s'+Math.random().toString(36).slice(2,10)}
  try{const ob=JSON.stringify({kind:'open',vid});if(navigator.sendBeacon)navigator.sendBeacon(URL_,new Blob([ob],{type:'application/json'}));else fetch(URL_,{method:'POST',body:ob,keepalive:true})}catch(e){}   // count every open
  setInterval(()=>{if(!document.hidden)secs++},1000);   // every visible second is counted
  addEventListener('hashchange',()=>{const h=location.hash;if(h==='#work')seen.push('Our work');else if(h.startsWith('#job-'))seen.push('Job: '+h.slice(5).replace(/-/g,' '));else if(h==='#process')seen.push('The process');else if(h==='#reviews')seen.push('Reviews')});
- window.PP_NOTIFY=(kind,data)=>{try{const body=JSON.stringify({kind,...data,vid,secs,seen,ref:new URLSearchParams(location.search).get('src')||document.referrer||'direct',link:location.href});
+ window.PP_NOTIFY=(kind,data)=>{try{const body=JSON.stringify({kind,...data,vid,opens,secs,seen,ref:new URLSearchParams(location.search).get('src')||document.referrer||'direct',link:location.href});
    if(S.callmebot&&S.callmebot.apikey&&S.callmebot.phone){                                                   // Drop-only mode: WhatsApp straight from the page
      const d=JSON.parse(body);if(d.kind==='visit'&&(+d.secs||0)<(S.notifyMinSecs||8))return;
      const u=`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(S.callmebot.phone.replace(/\D/g,''))}&text=${encodeURIComponent(alertText(d))}&apikey=${encodeURIComponent(S.callmebot.apikey)}`;

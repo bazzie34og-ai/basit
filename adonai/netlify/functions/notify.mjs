@@ -1,15 +1,11 @@
 // Owner alerts for the Adonai quote page.
 // The page POSTs here on every open (counted only), when a visitor leaves after
 // looking around (visit alert), and when someone sends their details or books.
-// Alerts go to the owner by WhatsApp (CallMeBot) and SMS (Twilio).
+// Alerts go to the owner on WhatsApp (CallMeBot).
 //
-// Environment variables (Netlify > Site configuration > Environment variables):
-//   OWNER_PHONE          owner's number, e.g. +447979152568 (default below)
-//   CALLMEBOT_APIKEY     free key from CallMeBot, enables WhatsApp alerts
-//   TWILIO_ACCOUNT_SID   \
-//   TWILIO_AUTH_TOKEN     > enable SMS alerts
-//   TWILIO_FROM          /  the Twilio number (or alphanumeric sender) to send from
-//   SMS_FOR_VISITS       "no" to send SMS only for bookings/leads (WhatsApp still gets visits)
+// Environment variables (Netlify > Project configuration > Environment variables):
+//   CALLMEBOT_APIKEY     free key from CallMeBot, turns WhatsApp alerts on
+//   OWNER_PHONE          optional, owner's WhatsApp number (default +447979152568)
 import { getStore } from "@netlify/blobs"
 
 const NAME = "ADONAI AUTO SPA"
@@ -19,7 +15,7 @@ const clip = (v, n = 160) => String(v ?? "").replace(/[\r\n]+/g, " ").replace(/<
 const dur = (s) => { s = Math.max(0, Math.round(+s || 0)); const m = Math.floor(s / 60); return m ? `${m}m ${String(s % 60).padStart(2, "0")}s` : `${s}s` }
 const STEPS = { start: "opening screen", price: "saw the price", booked: "booked" }
 
-function alertText(d, c) {
+export function alertText(d, c) {
   const who = clip(d.name, 40) || "New visitor"
   const car = [clip(d.car, 50), clip(d.size, 30)].filter(Boolean).join(" · ") || "not picked yet"
   const want = [clip(d.service, 60), clip(d.package, 60)].filter(Boolean).join(" → ") || "not picked yet"
@@ -48,14 +44,14 @@ function alertText(d, c) {
     L.push(`Time on page: ${dur(d.secs)}`)
     if (num) L.push(`Reply: https://wa.me/${num.replace(/^\+/, "").replace(/^0/, "44")}`)
   }
-  if (c) L.push(`This person has opened the page ${c.visitor}x · Page opens today: ${c.today} · All time: ${c.total}`)
+  if (c) L.push(`This person has opened the page ${c.visitor}x` + (c.total ? ` · Page opens today: ${c.today} · All time: ${c.total}` : ""))
   if (d.ref && d.ref !== "direct") L.push(`From: ${clip(d.ref, 60)}`)
   return L.join("\n")
 }
 
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" })
 
-async function count(store, d) {
+export async function count(store, d) {
   let s = (await store.get("stats", { type: "json" })) || { total: 0, days: {}, visitors: {}, bookings: 0, leads: 0 }
   const vid = clip(d.vid, 40) || "unknown"
   if (d.kind === "open") {
@@ -79,35 +75,23 @@ async function sendWhatsApp(phone, text) {
   return `whatsapp: ${r.status}`
 }
 
-async function sendSMS(phone, text) {
-  const sid = Netlify.env.get("TWILIO_ACCOUNT_SID"), tok = Netlify.env.get("TWILIO_AUTH_TOKEN"), from = Netlify.env.get("TWILIO_FROM")
-  if (!sid || !tok || !from) return "sms: twilio not set"
-  const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
-    method: "POST",
-    headers: { Authorization: "Basic " + btoa(`${sid}:${tok}`), "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ To: phone, From: from, Body: text.slice(0, 1500) }),
-  })
-  return `sms: ${r.status}`
-}
-
 export default async (req, context) => {
   if (req.method !== "POST") return new Response("ok")
   let d
   try { d = JSON.parse(await req.text()) } catch { return new Response("bad json", { status: 400 }) }
   if (!d || typeof d !== "object") return new Response("bad body", { status: 400 })
 
-  const store = getStore("adonai-stats")
   let c = null
-  try { c = await count(store, d) } catch (e) { console.log("count failed", e.message) }
+  try { c = await count(getStore("adonai-stats"), d) } catch (e) { console.log("count failed", e.message) }
+  if (!c && +d.opens > 0) c = { visitor: +d.opens }
   if (d.kind === "open") return Response.json({ ok: true })
 
   const owner = Netlify.env.get("OWNER_PHONE") || DEFAULT_OWNER
   const text = alertText(d, c)
-  const jobs = [sendWhatsApp(owner, text)]
-  if (d.kind !== "visit" || Netlify.env.get("SMS_FOR_VISITS") !== "no") jobs.push(sendSMS(owner, text))
-  const res = await Promise.allSettled(jobs)
-  const out = res.map((r) => (r.status === "fulfilled" ? r.value : "error: " + r.reason?.message))
-  console.log(d.kind, out.join(" | "))
+  if (Netlify.env.get("DRY_RUN") === "1") return Response.json({ ok: true, text })
+  let out
+  try { out = await sendWhatsApp(owner, text) } catch (e) { out = "whatsapp error: " + e.message }
+  console.log(d.kind, out)
   return Response.json({ ok: true })
 }
 
