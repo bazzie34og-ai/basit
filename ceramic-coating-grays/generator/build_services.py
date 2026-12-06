@@ -269,7 +269,7 @@ def service_body(s):
 <p class="answer">{s["answer"]}</p>
 <ul class="trust"><li>Owner-led: Fabio works on every car</li><li>Indoor studio, Grays RM16</li><li>Open 7 days</li></ul>
 {btns(f"Hi Fabio, I'd like a quote for {s['nav'].lower()}.", quote=False)}
-<div class="hero-strip">{img(s["photos"][0], eager=True)}</div></div>
+<div class="hero-strip"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{img(s["photos"][0], eager=True)}</picture></div></div>
 <div>{quote_form(f"Your instant {s['nav'].lower()} quote")}</div>
 </div></section>
 <section class="block alt"><div class="wrap grid-2">

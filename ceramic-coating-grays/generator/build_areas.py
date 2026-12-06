@@ -122,7 +122,7 @@ def area_body(a):
 <p class="lead">Adonai Ceramic Coating Grays is a car detailing studio in Grays, Essex, {e(a["time"])} from {e(a["name"])}. We specialise in ceramic coating and paint correction.</p>
 <p>{e(a["intro"])}</p>
 {btns(f"Hi Fabio, I'm in {a['name']} and I'd like a ceramic coating quote.", quote=False)}
-<div class="hero-strip">{img(a["photo"], eager=True)}</div></div>
+<div class="hero-strip"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{img(a["photo"], eager=True)}</picture></div></div>
 <div>{quote_form(f"Your ceramic coating quote, {a['name']}")}</div>
 </div></section>
 <section class="block alt"><div class="wrap grid-2">

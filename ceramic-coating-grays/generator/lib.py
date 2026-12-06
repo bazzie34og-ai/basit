@@ -26,6 +26,7 @@ from config import *
 PHOTOS = json.load(open(os.path.join(os.path.dirname(__file__), "photos.json")))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website")  # build output folder
 PAGES = []  # (path, priority) for the sitemap
+CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "assets", "style.css"), encoding="utf-8").read()
 
 e = html.escape
 
@@ -75,9 +76,11 @@ def biz_schema():
         "description": FIRST_SENTENCE + " Studio at " + ADDR_ONE + ". 1, 3 and 5-year ceramic coatings, paint correction, interior treatment, ambient lighting and brake caliper colour change.",
         "url": SITE + "/",
         "telephone": TEL,
-        "logo": SITE + "/icon-512.png",
+        "logo": {"@type": "ImageObject", "url": SITE + "/img/brand/adonai-logo-512.png", "width": 512, "height": 512},
+        "slogan": "Clean · Protect · Enhance",
+        "alternateName": ["Adonai", "Adonai Detailing", "Adonai Auto Spa"],
         "image": [SITE + "/img/" + PHOTOS["01"]["slug"] + ".webp", SITE + "/img/" + PHOTOS["26"]["slug"] + ".webp",
-                  SITE + "/img/brand/og-adonai-ceramic-coating-grays.jpg"],
+                  SITE + "/img/brand/og-adonai-ceramic-coating-grays.jpg", SITE + "/img/brand/adonai-logo-512.png"],
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": TOWN, "addressRegion": COUNTY,
                     "postalCode": PC, "addressCountry": "GB"},
         "hasMap": GBP_MAPS_URL or MAPS_Q,
@@ -95,7 +98,7 @@ def biz_schema():
                        "Paint correction", "Machine polishing", "Car interior detailing", "Car ambient lighting", "Brake caliper painting",
                        {"@type": "Place", "name": "Grays, Essex", "sameAs": "https://en.wikipedia.org/wiki/Grays"},
                        {"@type": "Place", "name": "Thurrock", "sameAs": "https://en.wikipedia.org/wiki/Thurrock"}],
-        "founder": {"@type": "Person", "name": "Fabio"},
+        "founder": {"@type": "Person", "@id": SITE + "/about/#fabio", "name": "Fabio", "jobTitle": "Owner and detailer", "knowsLanguage": ["en-GB", "pt-BR"], "url": SITE + "/about/"},
         "makesOffer": [
             offer("1-year paint enhancement (1-stage correction + 1-year protection)", 300, 300, "/paint-correction-grays/"),
             offer("3-year ceramic coating", 700, 1000, "/ceramic-coating-prices-grays/"),
@@ -167,7 +170,7 @@ def quote_form(title="Your instant ceramic coating quote", area="", service="", 
     """Premium quote card. The price itself is built on the personal quote page (QUOTE_URL)."""
     offers = "".join(f'<li>{e(o)}</li>' for o in CONFIRMED_OFFERS)
     return f'''<aside class="quote-card" id="{fid}" aria-label="Get your instant quote">
-<span class="eyebrow">Your personal quote · 30 seconds</span>
+<div class="qwho"><img src="/img/fabio-adonai-avatar-face.webp" alt="Fabio, owner of Adonai" width="160" height="160" loading="lazy" decoding="async"><div><span class="eyebrow">Your personal quote · 30 seconds</span><small>Every price checked by Fabio himself</small></div></div>
 <h2 class="qh">{e(title)}</h2>
 <p class="qlead">Built for your car, live as you tap. No sign-up, no waiting for a call back.</p>
 <ol class="qsteps"><li><b>Choose the finish</b><span>Ceramic coating, correction, interior and more</span></li>
@@ -329,10 +332,10 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 <meta name="theme-color" content="#0B0B0C"><meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="{HERO_PRELOAD.get(path, '')}" fetchpriority="high">
+<link rel="preload" as="image" href="{HERO_PRELOAD.get(path, '')}" fetchpriority="high" media="(min-width: 901px)">
 <link rel="preload" href="/assets/fonts/cardo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<style>{CSS}</style>
 {ga}
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":["/instant-quote/","/contact/","/ceramic-coating-prices-grays/"]}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 <script type="application/ld+json">{ld}</script>
@@ -341,7 +344,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span>Ceramic coating studio in Grays, Essex · Open 7 days · Falamos Português</span><span><a href="tel:{TEL}">{TEL_SHOW}</a> · <a href="{wa_link()}">WhatsApp</a></span></div></div>
 <header class="site"><div class="wrap">
-<a class="brand" href="/" aria-label="{NAME} home"><img src="/img/brand/adonai-logo-horizontal-light-text.svg" alt="{NAME} logo" width="828" height="200"></a>
+<a class="brand" href="/"><img src="/img/brand/adonai-logo-104.webp" alt="Adonai logo" width="104" height="104"><span class="bt"><b>ADONAI</b><small>Ceramic Coating · Grays</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main" id="mainnav" aria-label="Main"><ul>{navhtml}</ul></nav>
 </div></header>
@@ -352,7 +355,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 {stamp}
 <footer class="site"><div class="wrap">
 <div class="cols">
-<div><img src="/img/brand/adonai-logo-horizontal-light-text.svg" alt="{NAME}" width="828" height="200" loading="lazy" style="height:54px;width:auto;margin-bottom:14px">
+<div><img src="/img/brand/adonai-logo-256.png" alt="Adonai: Clean · Protect · Enhance" width="256" height="256" loading="lazy" decoding="async" style="width:110px;height:110px;margin-bottom:16px">
 <p>{e(FIRST_SENTENCE)}</p>
 <p><strong>{NAME}</strong><br>{e(STREET)}, {TOWN}, {COUNTY} {PC}<br><a href="tel:{TEL}">{TEL_SHOW}</a> · <a href="{wa_link()}">WhatsApp</a><br><a href="{DIRECTIONS}" rel="noopener">Get directions to our Grays studio</a></p>{socials}</div>
 <div><h3>Services</h3><ul>{svc}</ul></div>
@@ -367,7 +370,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 </body>
 </html>
 """
-    doc = doc.replace('<link rel="preload" as="image" href="" fetchpriority="high">\n', "")
+    doc = doc.replace('<link rel="preload" as="image" href="" fetchpriority="high" media="(min-width: 901px)">\n', "")
     if path.endswith(".html"):
         fn = os.path.join(OUT, path.strip("/"))
     else:

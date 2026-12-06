@@ -16,19 +16,263 @@
 <meta name="theme-color" content="#0B0B0C"><meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/img/ceramic-coating-maserati-levante-suv-essex-640.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/ceramic-coating-maserati-levante-suv-essex-640.webp" fetchpriority="high" media="(min-width: 901px)">
 <link rel="preload" href="/assets/fonts/cardo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<style>/* Adonai Ceramic Coating Grays — premium dark theme. Obsidian + champagne gold + ivory. */
+@font-face{font-family:'Cardo';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cardo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cardo';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/cardo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#0B0B0C; --bg-2:#101012; --card:#151517; --card-2:#1A1A1D;
+  --ivory:#F4EDE0; --text:#D6CFC2; --muted:#9A9387;
+  --gold:#C9A96E; --gold-hi:#EBD7A7; --gold-lo:#9A7838;
+  --line:rgba(201,169,110,.20); --line-2:rgba(255,255,255,.07);
+  --wa:#157A41; --wa-hi:#1A8A4B;
+  --gold-grad:linear-gradient(135deg,#F1DFB3 0%,#D5B678 38%,#B8955A 70%,#8F6E33 100%);
+  --radius:16px; --wrap:1200px;
+  --serif:'Cardo',Georgia,'Times New Roman',serif; --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --shadow:0 30px 70px -30px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:var(--gold);color:#111}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold-hi);text-decoration-color:rgba(235,215,167,.35);text-underline-offset:3px}
+a:hover{color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;color:var(--ivory);margin:0 0 .5em;letter-spacing:.005em}
+h1{font-size:clamp(2.3rem,5vw,3.9rem)}
+h2{font-size:clamp(1.7rem,3.1vw,2.5rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+strong,b{color:var(--ivory)}
+.eyebrow{font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);flex:none}
+.lead{font-size:1.12rem;color:var(--text)}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+
+/* Header */
+.topbar{background:#070708;color:var(--muted);font-size:.76rem;letter-spacing:.04em;border-bottom:1px solid var(--line-2)}
+.topbar .wrap{display:flex;gap:18px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar a{color:var(--gold-hi);text-decoration:none;font-weight:600}
+header.site{background:rgba(11,11,12,.82);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line-2);position:sticky;top:0;z-index:40;transition:box-shadow .3s,border-color .3s}
+header.site.scrolled{box-shadow:0 12px 30px -18px rgba(0,0,0,.9);border-bottom-color:var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.brand img{height:46px;width:auto}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;align-items:center}
+nav.main a{display:block;padding:10px 11px;text-decoration:none;color:var(--text);font-weight:600;font-size:.82rem;letter-spacing:.03em;border-radius:8px;transition:color .2s}
+nav.main a:hover,nav.main a[aria-current=page]{color:var(--gold-hi)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:600 .82rem var(--sans);letter-spacing:.08em;color:var(--ivory);cursor:pointer;min-height:44px}
+@media (max-width:1100px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#0B0B0C;border-bottom:1px solid var(--line)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch;padding:10px 16px 20px}
+  nav.main a{padding:14px 10px;font-size:1rem;border-bottom:1px solid var(--line-2);border-radius:0}
+  nav.main .nav-cta{margin-top:12px;text-align:center}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 24px;border-radius:999px;font:700 .86rem var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold-grad);color:#14110B;box-shadow:0 14px 30px -14px rgba(201,169,110,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-gold:hover{color:#000;box-shadow:0 18px 36px -12px rgba(201,169,110,.8),inset 0 1px 0 rgba(255,255,255,.55);transform:translateY(-1px)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-hi);color:#fff}
+.btn-line{border-color:var(--line);color:var(--ivory);background:rgba(255,255,255,.02)}.btn-line:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn-lg{width:100%;min-height:60px;font-size:.95rem}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Hero */
+.hero{padding:72px 0 80px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(201,169,110,.16),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(201,169,110,.08),transparent 60%),var(--bg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;position:relative;z-index:1}
+.hero-photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--card);border:1px solid var(--line)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.trust{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 30px;padding:0;list-style:none;font-size:.84rem;font-weight:600;color:var(--text);letter-spacing:.02em}
+.trust li{display:flex;gap:9px;align-items:center}
+.trust li::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold-grad);flex:none}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 52px}.hero-photo{aspect-ratio:4/3}}
+
+/* Sections */
+section.block{padding:84px 0}
+section.alt{background:var(--bg-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+section.dark{background:linear-gradient(180deg,#0E0D0B,#0B0B0C)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;gap:32px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}section.block{padding:60px 0}}
+.card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line-2);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line);transform:translateY(-2px)}
+.card h3{margin-bottom:.2em}
+.card .price{font-weight:700;color:var(--gold);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase}
+.card a.more{margin-top:auto;font-weight:700;text-decoration:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);padding-top:10px}
+.card-img{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line-2)}
+.card-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.answer{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;font-size:1.04rem;position:relative;box-shadow:inset 3px 0 0 var(--gold)}
+ul.ticks{list-style:none;padding:0;margin:0 0 1em}
+ul.ticks li{padding-left:28px;position:relative;margin-bottom:.5em}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.68em;width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--gold)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:18px 20px 18px 68px;position:relative}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:20px;top:17px;font:700 1.15rem var(--serif);color:var(--gold)}
+
+/* Price table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table.prices{width:100%;border-collapse:collapse;min-width:520px}
+table.prices th,table.prices td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.prices th{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+table.prices tr:last-child td{border-bottom:0}
+table.prices td.p{font-weight:700;white-space:nowrap;color:var(--ivory)}
+table.prices a{color:var(--ivory)}
+
+/* Reviews */
+.review{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
+.stars{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:4px;font-size:1rem}
+.review blockquote{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.55;color:var(--ivory)}
+.review cite{font-style:normal;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.note{font-size:.84rem;color:var(--muted)}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line-2)}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{font-size:.76rem;padding:10px 12px;color:var(--muted);background:var(--card)}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Areas pills */
+.pills{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.pills a{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);text-decoration:none;font-weight:600;font-size:.84rem;color:var(--ivory);transition:all .2s}
+.pills a:hover{border-color:var(--gold);color:var(--gold-hi)}
+
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--line-2);border-radius:12px;margin-bottom:10px;transition:border-color .2s}
+.faq details[open]{border-color:var(--line)}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:600;color:var(--ivory);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--gold);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 22px 18px}
+
+/* Quote card (links to the personal quote page) */
+.quote-card{position:relative;background:linear-gradient(180deg,rgba(28,27,24,.92),rgba(18,18,20,.96));border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05)}
+.quote-card::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(241,223,179,.7),rgba(201,169,110,.05) 40%,rgba(201,169,110,.05) 60%,rgba(201,169,110,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.quote-card .qh{font-size:1.75rem;margin-bottom:.35em}
+.quote-card .qlead{color:var(--text)}
+.qsteps{list-style:none;counter-reset:q;padding:0;margin:20px 0 24px;display:grid;gap:12px}
+.qsteps li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+.qsteps li::before{content:counter(q);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-hi);font:700 .8rem var(--sans);display:flex;align-items:center;justify-content:center}
+.qsteps b{font-size:.95rem}
+.qsteps span{font-size:.84rem;color:var(--muted)}
+.qalt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qalt .btn{min-height:48px;padding:10px 14px;font-size:.78rem}
+.promise{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--text)}
+.promise li::before{content:"✓  ";color:var(--gold)}
+.quote-card .fine{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+
+/* Map */
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.map iframe{display:block;width:100%;height:360px;border:0;filter:grayscale(.6) contrast(1.05) brightness(.9)}
+
+/* Breadcrumb */
+.crumbs{font-size:.78rem;color:var(--muted);padding-top:22px;letter-spacing:.04em}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--gold-hi)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-right:6px;color:var(--gold-lo)}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin-top:1.4em}
+
+/* Footer */
+footer.site{background:#070708;color:var(--muted);padding:64px 0 110px;font-size:.9rem;border-top:1px solid var(--line)}
+footer.site a{color:var(--text);text-decoration:none}footer.site a:hover{color:var(--gold-hi)}
+footer.site h3{color:var(--ivory);font-size:1.1rem}
+footer.site strong{color:var(--ivory)}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
+footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin-bottom:6px}
+footer.site .legal a{text-decoration:underline}
+footer.site .legal{border-top:1px solid var(--line-2);margin-top:40px;padding-top:22px;font-size:.78rem;color:#7D776D}
+@media (max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){footer.site .cols{grid-template-columns:1fr}}
+
+/* Sticky mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;grid-template-columns:1fr 1fr 1.3fr;background:rgba(11,11,12,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ivory)}
+.mbar a.wa{color:#3FD07C}.mbar a.q{background:var(--gold-grad);color:#14110B}
+.mbar svg{width:20px;height:20px}
+@media (max-width:860px){.mbar{display:grid}}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.8)}
+.wa-float svg{width:30px;height:30px}
+@media (max-width:860px){.wa-float{display:none}}
+@media (max-width:560px){.topbar span:first-child{display:none}.topbar .wrap{justify-content:center}}
+
+/* Misc */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav-cta{background:var(--gold-grad);color:#14110B!important;border-radius:999px!important;padding:10px 18px!important;margin-left:6px}
+.nav-cta:hover{color:#000!important;box-shadow:0 10px 24px -10px rgba(201,169,110,.7)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.9rem;margin:8px 0;cursor:pointer;color:var(--text)}
+.chk input{width:20px;min-height:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--gold)}
+.stamp{font-size:.76rem;color:var(--muted);padding-top:18px;padding-bottom:18px;letter-spacing:.04em}
+.hero.form-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.hero-strip{margin-top:30px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-strip picture,.hero-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.area-line{display:block;font-weight:600;color:var(--gold-hi);margin:-4px 0 14px}
+.paintcheck{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:20px;padding:30px}
+.paintcheck h2{font-size:1.6rem}
+.pc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;margin:10px 0}
+@media (max-width:700px){.pc-list{grid-template-columns:1fr}}
+.pc-out{background:rgba(201,169,110,.08);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 16px}
+.follow ul{display:flex;flex-wrap:wrap;gap:8px}
+.follow a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:.8rem}
+.follow svg{width:14px;height:14px}
+.video iframe{width:100%;aspect-ratio:9/16;max-height:560px;border:0;border-radius:14px;background:#000}
+.qa-block h2{font-size:1.45rem;margin-top:1.3em}
+.joblog{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin-bottom:14px}
+@media (max-width:900px){.hero.form-hero .wrap{grid-template-columns:1fr}.hero-strip{display:none}}
+@media (max-width:480px){.quote-card{padding:24px 20px}.qalt .btn{font-size:.72rem}.btn{letter-spacing:.03em;padding-left:18px;padding-right:18px}.btn-lg{font-size:.84rem;white-space:nowrap}.eyebrow{letter-spacing:.2em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;color:#000}
+  header.site,.topbar,footer.site,.mbar,.wa-float,.crumbs,.stamp{display:none!important}
+  body.print-check main>*:not(.print-target){display:none!important}
+  body.print-check .paintcheck .btn-row{display:none}
+}
+
+/* v3: round Adonai logo, Fabio avatar */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,169,110,.25),0 8px 20px -8px rgba(201,169,110,.45)}
+.brand .bt{display:flex;flex-direction:column;line-height:1}
+.brand .bt b{font:700 1.45rem var(--serif);letter-spacing:.16em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .bt small{font:600 .56rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.qwho{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.qwho img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#000;flex:none}
+.qwho .eyebrow{margin:0 0 4px}.qwho .eyebrow::before{display:none}
+.qwho small{font-size:.8rem;color:var(--muted)}
+.meet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.meet-img{border-radius:24px;overflow:hidden;background:radial-gradient(60% 50% at 50% 40%,rgba(201,169,110,.22),transparent 70%),#000;border:1px solid var(--line);box-shadow:var(--shadow)}
+.meet-img img{width:100%;height:auto}
+.hero-photo.avatar{background:radial-gradient(60% 50% at 50% 40%,rgba(201,169,110,.22),transparent 70%),#000}
+.hero-photo.avatar img{object-fit:contain}
+@media (max-width:860px){.meet{grid-template-columns:1fr;gap:28px}.meet-img{max-width:380px}}
+@media (max-width:420px){.brand .bt b{font-size:1.2rem}.brand img{width:44px;height:44px}}
+</style>
 
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/instant-quote/","/contact/","/ceramic-coating-prices-grays/"]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AutomotiveBusiness", "LocalBusiness"], "@id": "https://www.ceramiccoatinggrays.co.uk/#business", "name": "Adonai Ceramic Coating Grays", "description": "Adonai Ceramic Coating Grays is a car detailing studio in Grays, Essex that specialises in ceramic coating and paint correction. Studio at Unit 2, Direct Properties, Grays, Essex RM16 4LL. 1, 3 and 5-year ceramic coatings, paint correction, interior treatment, ambient lighting and brake caliper colour change.", "url": "https://www.ceramiccoatinggrays.co.uk/", "telephone": "+447979152568", "logo": "https://www.ceramiccoatinggrays.co.uk/icon-512.png", "image": ["https://www.ceramiccoatinggrays.co.uk/img/ceramic-coating-grays-bentley-bentayga-studio.webp", "https://www.ceramiccoatinggrays.co.uk/img/adonai-ceramic-coating-grays-unit-2-direct-properties.webp", "https://www.ceramiccoatinggrays.co.uk/img/brand/og-adonai-ceramic-coating-grays.jpg"], "address": {"@type": "PostalAddress", "streetAddress": "Unit 2, Direct Properties", "addressLocality": "Grays", "addressRegion": "Essex", "postalCode": "RM16 4LL", "addressCountry": "GB"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Unit+2+Direct+Properties+Grays+RM16+4LL", "geo": {"@type": "GeoCoordinates", "latitude": 51.480644, "longitude": 0.37758}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:30", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "15:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "15:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "18:30"}], "priceRange": "£230–£1,200", "currenciesAccepted": "GBP", "knowsLanguage": ["en-GB", "pt-BR"], "areaServed": [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 51.480644, "longitude": 0.37758}, "geoRadius": 25000}, {"@type": "City", "name": "Grays"}, {"@type": "City", "name": "Thurrock"}, {"@type": "City", "name": "Chadwell St Mary"}, {"@type": "City", "name": "Tilbury"}, {"@type": "City", "name": "Stanford-le-Hope"}, {"@type": "City", "name": "Corringham"}, {"@type": "City", "name": "South Ockendon"}, {"@type": "City", "name": "Chafford Hundred"}, {"@type": "City", "name": "Purfleet"}, {"@type": "City", "name": "Orsett"}, {"@type": "City", "name": "Basildon"}, {"@type": "City", "name": "Brentwood"}, {"@type": "City", "name": "Romford"}, {"@type": "City", "name": "Hornchurch"}, {"@type": "City", "name": "Upminster"}], "knowsAbout": [{"@type": "Thing", "name": "Ceramic coating", "sameAs": "https://en.wikipedia.org/wiki/Ceramic_coating"}, {"@type": "Thing", "name": "Auto detailing", "sameAs": "https://en.wikipedia.org/wiki/Auto_detailing"}, "Paint correction", "Machine polishing", "Car interior detailing", "Car ambient lighting", "Brake caliper painting", {"@type": "Place", "name": "Grays, Essex", "sameAs": "https://en.wikipedia.org/wiki/Grays"}, {"@type": "Place", "name": "Thurrock", "sameAs": "https://en.wikipedia.org/wiki/Thurrock"}], "founder": {"@type": "Person", "name": "Fabio"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "1-year paint enhancement (1-stage correction + 1-year protection)", "url": "https://www.ceramiccoatinggrays.co.uk/paint-correction-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "price": 300}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "3-year ceramic coating", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-prices-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 700, "maxPrice": 1000}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "5-year ceramic coating", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-prices-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 1100, "maxPrice": 1200}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "2-stage paint correction + 3-year protection", "url": "https://www.ceramiccoatinggrays.co.uk/paint-correction-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "price": 800}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior treatment", "url": "https://www.ceramiccoatinggrays.co.uk/interior-detailing-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 300}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Car ambient lighting", "url": "https://www.ceramiccoatinggrays.co.uk/car-ambient-lighting-essex/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 350}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brake caliper colour change", "url": "https://www.ceramiccoatinggrays.co.uk/brake-caliper-painting-essex/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 230}, "areaServed": "Grays, Thurrock, Essex"}]}, {"@type": "WebSite", "@id": "https://www.ceramiccoatinggrays.co.uk/#website", "url": "https://www.ceramiccoatinggrays.co.uk/", "name": "Adonai Ceramic Coating Grays", "publisher": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "inLanguage": "en-GB"}, {"@type": "WebPage", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#webpage", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/", "name": "Ceramic Coating Stanford-le-Hope SS17 | Around 15 minutes along the A13 | Adonai", "description": "Ceramic coating for Stanford-le-Hope and Corringham drivers at our Grays studio, about 15 minutes via the A13. Paint correction and 3 or 5-year coatings.", "isPartOf": {"@id": "https://www.ceramiccoatinggrays.co.uk/#website"}, "about": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "inLanguage": "en-GB", "datePublished": "2026-12-04", "dateModified": "2026-12-06", "breadcrumb": {"@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ceramiccoatinggrays.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Areas", "item": "https://www.ceramiccoatinggrays.co.uk/areas/"}, {"@type": "ListItem", "position": 3, "name": "Stanford-le-Hope", "item": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/"}]}, {"@type": "FAQPage", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#faq", "mainEntity": [{"@type": "Question", "name": "How far is the studio from Stanford-le-Hope?", "acceptedAnswer": {"@type": "Answer", "text": "Our studio at Unit 2, Direct Properties, Grays, Essex RM16 4LL is around 15 minutes along the A13, depending on traffic."}}, {"@type": "Question", "name": "How much is ceramic coating for a car from Stanford-le-Hope?", "acceptedAnswer": {"@type": "Answer", "text": "The same price for everyone: 3-year coatings are £700–£1,000 and 5-year coatings £1,100–£1,200, including preparation. Large SUVs and heavily marked paint sit at the top of the range."}}, {"@type": "Question", "name": "Is it worth driving to Grays from Stanford-le-Hope for a coating?", "acceptedAnswer": {"@type": "Answer", "text": "A coating is done once every few years and needs proper indoor conditions, so a 15-minute drive to a dedicated studio is usually worth it."}}, {"@type": "Question", "name": "Do I need to leave the car with you?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coatings and paint correction are done indoors at the studio, and the coating needs time to cure. Fabio confirms the drop-off and collection times when you book."}}, {"@type": "Question", "name": "Can I message in Portuguese?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Fabio is originally from Brazil, so you can WhatsApp him in Portuguese or English."}}]}, {"@type": "Service", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#service", "name": "Ceramic coating Stanford-le-Hope", "serviceType": "Ceramic coating", "provider": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/", "areaServed": {"@type": "Place", "name": "Stanford-le-Hope", "address": {"@type": "PostalAddress", "addressLocality": "Stanford-le-Hope", "postalCode": "SS17", "addressRegion": "Essex", "addressCountry": "GB"}}}, {"@type": "ImageObject", "contentUrl": "https://www.ceramiccoatinggrays.co.uk/img/ceramic-coating-maserati-levante-suv-essex.webp", "caption": "Black Maserati Levante SUV after ceramic coating", "name": "Black Maserati Levante SUV after ceramic coating", "width": 1100, "height": 861, "creditText": "Adonai Ceramic Coating Grays", "copyrightHolder": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "contentLocation": {"@type": "Place", "name": "Stanford-le-Hope", "address": {"@type": "PostalAddress", "addressLocality": "Stanford-le-Hope", "addressRegion": "Essex", "postalCode": "SS17", "addressCountry": "GB"}}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["AutomotiveBusiness", "LocalBusiness"], "@id": "https://www.ceramiccoatinggrays.co.uk/#business", "name": "Adonai Ceramic Coating Grays", "description": "Adonai Ceramic Coating Grays is a car detailing studio in Grays, Essex that specialises in ceramic coating and paint correction. Studio at Unit 2, Direct Properties, Grays, Essex RM16 4LL. 1, 3 and 5-year ceramic coatings, paint correction, interior treatment, ambient lighting and brake caliper colour change.", "url": "https://www.ceramiccoatinggrays.co.uk/", "telephone": "+447979152568", "logo": {"@type": "ImageObject", "url": "https://www.ceramiccoatinggrays.co.uk/img/brand/adonai-logo-512.png", "width": 512, "height": 512}, "slogan": "Clean · Protect · Enhance", "alternateName": ["Adonai", "Adonai Detailing", "Adonai Auto Spa"], "image": ["https://www.ceramiccoatinggrays.co.uk/img/ceramic-coating-grays-bentley-bentayga-studio.webp", "https://www.ceramiccoatinggrays.co.uk/img/adonai-ceramic-coating-grays-unit-2-direct-properties.webp", "https://www.ceramiccoatinggrays.co.uk/img/brand/og-adonai-ceramic-coating-grays.jpg", "https://www.ceramiccoatinggrays.co.uk/img/brand/adonai-logo-512.png"], "address": {"@type": "PostalAddress", "streetAddress": "Unit 2, Direct Properties", "addressLocality": "Grays", "addressRegion": "Essex", "postalCode": "RM16 4LL", "addressCountry": "GB"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Unit+2+Direct+Properties+Grays+RM16+4LL", "geo": {"@type": "GeoCoordinates", "latitude": 51.480644, "longitude": 0.37758}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "08:30", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "08:30", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "15:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "15:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "18:30"}], "priceRange": "£230–£1,200", "currenciesAccepted": "GBP", "knowsLanguage": ["en-GB", "pt-BR"], "areaServed": [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 51.480644, "longitude": 0.37758}, "geoRadius": 25000}, {"@type": "City", "name": "Grays"}, {"@type": "City", "name": "Thurrock"}, {"@type": "City", "name": "Chadwell St Mary"}, {"@type": "City", "name": "Tilbury"}, {"@type": "City", "name": "Stanford-le-Hope"}, {"@type": "City", "name": "Corringham"}, {"@type": "City", "name": "South Ockendon"}, {"@type": "City", "name": "Chafford Hundred"}, {"@type": "City", "name": "Purfleet"}, {"@type": "City", "name": "Orsett"}, {"@type": "City", "name": "Basildon"}, {"@type": "City", "name": "Brentwood"}, {"@type": "City", "name": "Romford"}, {"@type": "City", "name": "Hornchurch"}, {"@type": "City", "name": "Upminster"}], "knowsAbout": [{"@type": "Thing", "name": "Ceramic coating", "sameAs": "https://en.wikipedia.org/wiki/Ceramic_coating"}, {"@type": "Thing", "name": "Auto detailing", "sameAs": "https://en.wikipedia.org/wiki/Auto_detailing"}, "Paint correction", "Machine polishing", "Car interior detailing", "Car ambient lighting", "Brake caliper painting", {"@type": "Place", "name": "Grays, Essex", "sameAs": "https://en.wikipedia.org/wiki/Grays"}, {"@type": "Place", "name": "Thurrock", "sameAs": "https://en.wikipedia.org/wiki/Thurrock"}], "founder": {"@type": "Person", "@id": "https://www.ceramiccoatinggrays.co.uk/about/#fabio", "name": "Fabio", "jobTitle": "Owner and detailer", "knowsLanguage": ["en-GB", "pt-BR"], "url": "https://www.ceramiccoatinggrays.co.uk/about/"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "1-year paint enhancement (1-stage correction + 1-year protection)", "url": "https://www.ceramiccoatinggrays.co.uk/paint-correction-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "price": 300}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "3-year ceramic coating", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-prices-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 700, "maxPrice": 1000}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "5-year ceramic coating", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-prices-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 1100, "maxPrice": 1200}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "2-stage paint correction + 3-year protection", "url": "https://www.ceramiccoatinggrays.co.uk/paint-correction-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "price": 800}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior treatment", "url": "https://www.ceramiccoatinggrays.co.uk/interior-detailing-grays/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 300}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Car ambient lighting", "url": "https://www.ceramiccoatinggrays.co.uk/car-ambient-lighting-essex/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 350}, "areaServed": "Grays, Thurrock, Essex"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brake caliper colour change", "url": "https://www.ceramiccoatinggrays.co.uk/brake-caliper-painting-essex/"}, "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "GBP", "minPrice": 230}, "areaServed": "Grays, Thurrock, Essex"}]}, {"@type": "WebSite", "@id": "https://www.ceramiccoatinggrays.co.uk/#website", "url": "https://www.ceramiccoatinggrays.co.uk/", "name": "Adonai Ceramic Coating Grays", "publisher": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "inLanguage": "en-GB"}, {"@type": "WebPage", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#webpage", "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/", "name": "Ceramic Coating Stanford-le-Hope SS17 | Around 15 minutes along the A13 | Adonai", "description": "Ceramic coating for Stanford-le-Hope and Corringham drivers at our Grays studio, about 15 minutes via the A13. Paint correction and 3 or 5-year coatings.", "isPartOf": {"@id": "https://www.ceramiccoatinggrays.co.uk/#website"}, "about": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "inLanguage": "en-GB", "datePublished": "2026-12-04", "dateModified": "2026-12-06", "breadcrumb": {"@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ceramiccoatinggrays.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Areas", "item": "https://www.ceramiccoatinggrays.co.uk/areas/"}, {"@type": "ListItem", "position": 3, "name": "Stanford-le-Hope", "item": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/"}]}, {"@type": "FAQPage", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#faq", "mainEntity": [{"@type": "Question", "name": "How far is the studio from Stanford-le-Hope?", "acceptedAnswer": {"@type": "Answer", "text": "Our studio at Unit 2, Direct Properties, Grays, Essex RM16 4LL is around 15 minutes along the A13, depending on traffic."}}, {"@type": "Question", "name": "How much is ceramic coating for a car from Stanford-le-Hope?", "acceptedAnswer": {"@type": "Answer", "text": "The same price for everyone: 3-year coatings are £700–£1,000 and 5-year coatings £1,100–£1,200, including preparation. Large SUVs and heavily marked paint sit at the top of the range."}}, {"@type": "Question", "name": "Is it worth driving to Grays from Stanford-le-Hope for a coating?", "acceptedAnswer": {"@type": "Answer", "text": "A coating is done once every few years and needs proper indoor conditions, so a 15-minute drive to a dedicated studio is usually worth it."}}, {"@type": "Question", "name": "Do I need to leave the car with you?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coatings and paint correction are done indoors at the studio, and the coating needs time to cure. Fabio confirms the drop-off and collection times when you book."}}, {"@type": "Question", "name": "Can I message in Portuguese?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Fabio is originally from Brazil, so you can WhatsApp him in Portuguese or English."}}]}, {"@type": "Service", "@id": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/#service", "name": "Ceramic coating Stanford-le-Hope", "serviceType": "Ceramic coating", "provider": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "url": "https://www.ceramiccoatinggrays.co.uk/ceramic-coating-stanford-le-hope/", "areaServed": {"@type": "Place", "name": "Stanford-le-Hope", "address": {"@type": "PostalAddress", "addressLocality": "Stanford-le-Hope", "postalCode": "SS17", "addressRegion": "Essex", "addressCountry": "GB"}}}, {"@type": "ImageObject", "contentUrl": "https://www.ceramiccoatinggrays.co.uk/img/ceramic-coating-maserati-levante-suv-essex.webp", "caption": "Black Maserati Levante SUV after ceramic coating", "name": "Black Maserati Levante SUV after ceramic coating", "width": 1100, "height": 861, "creditText": "Adonai Ceramic Coating Grays", "copyrightHolder": {"@id": "https://www.ceramiccoatinggrays.co.uk/#business"}, "contentLocation": {"@type": "Place", "name": "Stanford-le-Hope", "address": {"@type": "PostalAddress", "addressLocality": "Stanford-le-Hope", "addressRegion": "Essex", "postalCode": "SS17", "addressCountry": "GB"}}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span>Ceramic coating studio in Grays, Essex · Open 7 days · Falamos Português</span><span><a href="tel:+447979152568">07979 152568</a> · <a href="https://wa.me/447979152568?text=Hi%20Fabio%2C%20I%27d%20like%20a%20quote%20for%20ceramic%20coating%20in%20Grays.">WhatsApp</a></span></div></div>
 <header class="site"><div class="wrap">
-<a class="brand" href="/" aria-label="Adonai Ceramic Coating Grays home"><img src="/img/brand/adonai-logo-horizontal-light-text.svg" alt="Adonai Ceramic Coating Grays logo" width="828" height="200"></a>
+<a class="brand" href="/"><img src="/img/brand/adonai-logo-104.webp" alt="Adonai logo" width="104" height="104"><span class="bt"><b>ADONAI</b><small>Ceramic Coating · Grays</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main" id="mainnav" aria-label="Main"><ul><li><a href="/">Ceramic Coating</a></li><li><a href="/ceramic-coating-prices-grays/">Prices</a></li><li><a href="/services/">Services</a></li><li><a href="/areas/" aria-current="page">Areas</a></li><li><a href="/our-work/">Our Work</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a class="nav-cta" href="https://adonai-yourquote.pages.dev/?src=website" data-quote>Instant quote</a></li></ul></nav>
 </div></header>
@@ -40,9 +284,9 @@
 <p class="lead">Adonai Ceramic Coating Grays is a car detailing studio in Grays, Essex, around 15 minutes along the A13 from Stanford-le-Hope. We specialise in ceramic coating and paint correction.</p>
 <p>From Stanford-le-Hope and Corringham, our studio in Grays is around 15 minutes west along the A13. You can combine a coating with an interior treatment so the whole car is done in one visit.</p>
 <div class="btn-row"><a class="btn btn-gold" href="https://adonai-yourquote.pages.dev/?src=website" data-quote>Get your instant quote <span aria-hidden="true">→</span></a><a class="btn btn-wa" href="https://wa.me/447979152568?text=Hi%20Fabio%2C%20I%27m%20in%20Stanford-le-Hope%20and%20I%27d%20like%20a%20ceramic%20coating%20quote."><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.2-.7.2-1.3.2-1.5-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> WhatsApp Fabio</a><a class="btn btn-line" href="tel:+447979152568"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg> 07979 152568</a></div>
-<div class="hero-strip"><img src="/img/ceramic-coating-maserati-levante-suv-essex.webp" srcset="/img/ceramic-coating-maserati-levante-suv-essex-640.webp 640w, /img/ceramic-coating-maserati-levante-suv-essex.webp 1100w" sizes="(max-width: 860px) 100vw, 50vw" width="1100" height="861" alt="Black Maserati Levante SUV after ceramic coating" loading="eager" fetchpriority="high"></div></div>
+<div class="hero-strip"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/img/ceramic-coating-maserati-levante-suv-essex.webp" srcset="/img/ceramic-coating-maserati-levante-suv-essex-640.webp 640w, /img/ceramic-coating-maserati-levante-suv-essex.webp 1100w" sizes="(max-width: 860px) 100vw, 50vw" width="1100" height="861" alt="Black Maserati Levante SUV after ceramic coating" loading="eager" fetchpriority="high"></picture></div></div>
 <div><aside class="quote-card" id="quote" aria-label="Get your instant quote">
-<span class="eyebrow">Your personal quote · 30 seconds</span>
+<div class="qwho"><img src="/img/fabio-adonai-avatar-face.webp" alt="Fabio, owner of Adonai" width="160" height="160" loading="lazy" decoding="async"><div><span class="eyebrow">Your personal quote · 30 seconds</span><small>Every price checked by Fabio himself</small></div></div>
 <h2 class="qh">Your ceramic coating quote, Stanford-le-Hope</h2>
 <p class="qlead">Built for your car, live as you tap. No sign-up, no waiting for a call back.</p>
 <ol class="qsteps"><li><b>Choose the finish</b><span>Ceramic coating, correction, interior and more</span></li>
@@ -88,7 +332,7 @@
 <p class="stamp wrap">Updated December 2026 · Prices and hours checked with Fabio</p>
 <footer class="site"><div class="wrap">
 <div class="cols">
-<div><img src="/img/brand/adonai-logo-horizontal-light-text.svg" alt="Adonai Ceramic Coating Grays" width="828" height="200" loading="lazy" style="height:54px;width:auto;margin-bottom:14px">
+<div><img src="/img/brand/adonai-logo-256.png" alt="Adonai: Clean · Protect · Enhance" width="256" height="256" loading="lazy" decoding="async" style="width:110px;height:110px;margin-bottom:16px">
 <p>Adonai Ceramic Coating Grays is a car detailing studio in Grays, Essex that specialises in ceramic coating and paint correction.</p>
 <p><strong>Adonai Ceramic Coating Grays</strong><br>Unit 2, Direct Properties, Grays, Essex RM16 4LL<br><a href="tel:+447979152568">07979 152568</a> · <a href="https://wa.me/447979152568?text=Hi%20Fabio%2C%20I%27d%20like%20a%20quote%20for%20ceramic%20coating%20in%20Grays.">WhatsApp</a><br><a href="https://www.google.com/maps/dir/?api=1&destination=Unit+2+Direct+Properties+Grays+RM16+4LL" rel="noopener">Get directions to our Grays studio</a></p></div>
 <div><h3>Services</h3><ul><li><a href="/">Ceramic coating Grays</a></li><li><a href="/ceramic-coating-prices-grays/">Ceramic coating prices</a></li><li><a href="/paint-correction-grays/">Paint correction</a></li><li><a href="/swirl-mark-removal-grays/">Swirl mark removal</a></li><li><a href="/car-detailing-grays/">Car detailing</a></li><li><a href="/suv-ceramic-coating-essex/">SUV ceramic coating</a></li><li><a href="/supercar-detailing-essex/">Supercar detailing</a></li><li><a href="/new-car-ceramic-coating-essex/">New car protection</a></li><li><a href="/interior-detailing-grays/">Interior treatment</a></li><li><a href="/car-ambient-lighting-essex/">Ambient lighting</a></li><li><a href="/brake-caliper-painting-essex/">Brake caliper painting</a></li><li><a href="/interior-colour-change-essex/">Interior colour change</a></li></ul></div>

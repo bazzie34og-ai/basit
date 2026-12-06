@@ -77,7 +77,7 @@ home = f'''
 <p class="lead">{e(FIRST_SENTENCE)} Fabio prepares, corrects and coats every car himself at our indoor studio in Grays, with 1, 3 and 5-year coatings.</p>
 <ul class="trust"><li>1, 3 &amp; 5-year coatings</li><li>Owner-led: Fabio does the work</li><li>Open 7 days</li><li>Falamos Português</li></ul>
 {btns(quote=False)}
-<div class="hero-strip">{img("01", eager=True, alt="Black Bentley Bentayga after ceramic coating at Adonai Ceramic Coating Grays")}</div></div>
+<div class="hero-strip"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{img("01", eager=True, alt="Black Bentley Bentayga after ceramic coating at Adonai Ceramic Coating Grays")}</picture></div></div>
 <div>{quote_form()}</div>
 </div></section>
 
@@ -128,7 +128,14 @@ home = f'''
 <p style="margin-top:16px"><a class="btn btn-line" href="/our-work/">See all our work</a></p>
 </div></section>
 {playlist}
-<section class="block"><div class="wrap">{reviews_html(3)}</div></section>
+<section class="block"><div class="wrap meet">
+<div class="meet-img"><img src="/img/fabio-adonai-avatar.webp" alt="Fabio, owner of Adonai Ceramic Coating Grays" width="606" height="800" loading="lazy" decoding="async"></div>
+<div><span class="eyebrow">Meet the owner</span><h2>One detailer. Every car. Start to finish.</h2>
+<p class="lead">At Adonai you deal with Fabio from the first message to collection. He inspects the paint with you, does the correction and the ceramic coating himself, and keeps you updated while he works.</p>
+<ul class="ticks"><li>Owner-led studio in Grays, RM16</li><li>Clean · Protect · Enhance: the Adonai way</li><li>Falamos Português: message Fabio in Portuguese or English</li></ul>
+{btns(quote=False)}<p style="margin-top:14px"><a href="/about/">More about Fabio and the studio</a></p></div>
+</div></section>
+<section class="block alt"><div class="wrap">{reviews_html(3)}</div></section>
 
 <section class="block alt"><div class="wrap">
 <span class="eyebrow">More from the studio</span><h2>Detailing services in Grays</h2>
@@ -139,7 +146,7 @@ home = f'''
 <div>{faq_html(HOME_FAQ, "Ceramic coating Grays: more questions")}</div>
 <div><span class="eyebrow">Visit the studio</span><h2>Find us in Grays</h2>{nap_block()}{hours_table()}<div style="margin-top:16px">{map_block()}</div></div>
 </div></section>'''
-page("/", "Ceramic Coating Grays | Adonai Ceramic Coating Grays, Essex",
+page("/", "Ceramic Coating Grays, Essex | From £700 | Adonai",
      "Ceramic coating in Grays, Essex. 1, 3 & 5-year coatings from £700, paint correction and detailing at our Grays studio, RM16. Open 7 days. WhatsApp 07979 152568.",
      home, schema=[faq_schema(HOME_FAQ + [(q, a) for q, a, _ in P0], "/"),
                    {"@type": "Service", "@id": SITE + "/#service", "name": "Ceramic coating in Grays", "serviceType": "Ceramic coating",
@@ -232,9 +239,9 @@ page("/about/", "About Fabio | Adonai Ceramic Coating Grays",
 <p>Fabio is originally from Brazil and has been detailing cars in Grays for several years. Many of his clients have come back to him for years, and in their reviews they say the same things: he pays attention to every detail, shows them the options first and keeps them in the loop while he works.</p>
 <p>The studio has looked after Bentley Bentayga and Continental, Mercedes-AMG G63, Audi R8, Ferrari 612, Aston Martin DB11, Porsche 911, Cayman GT4 and Panamera, Range Rover SVR, Maserati Levante, Jaguar F-Type and Lotus Evora, as well as everyday cars that deserve the same care.</p>
 <p><strong>Falamos Português.</strong> You can message Fabio in Portuguese or English.</p>
-{btns(quote=False)}</div><div class="hero-photo">{img("29", eager=True)}</div></div></section>
-<section class="block alt"><div class="wrap grid-2"><div class="card-img">{img("25")}</div><div>{reviews_html(2, "In his clients' words")}</div></div></section>''',
-     crumbs=[("/about/", "About")], schema=[{"@type": "AboutPage", "@id": SITE + "/about/#about", "about": {"@id": SITE + "/#business"}}], priority="0.6")
+{btns(quote=False)}</div><div class="hero-photo avatar"><img src="/img/fabio-adonai-avatar.webp" alt="Fabio, owner of Adonai Ceramic Coating Grays" width="606" height="800" fetchpriority="high"></div></div></section>
+<section class="block alt"><div class="wrap grid-2"><div style="display:grid;gap:14px"><div class="card-img">{img("29")}</div><div class="card-img">{img("25")}</div></div><div>{reviews_html(2, "In his clients' words")}</div></div></section>''',
+     crumbs=[("/about/", "About")], schema=[{"@type": "AboutPage", "@id": SITE + "/about/#about", "about": {"@id": SITE + "/#business"}, "mainEntity": {"@id": SITE + "/about/#fabio"}}], priority="0.6")
 
 # ---------- CONTACT ----------
 page("/contact/", "Contact | Ceramic Coating Studio Grays | Adonai",
@@ -266,7 +273,7 @@ page("/instant-quote/", "Instant Ceramic Coating Quote Grays | Adonai",
 <p class="lead">Pick the finish, your car and the paint condition and watch your price build live. Then choose a day, and Fabio confirms everything with you on WhatsApp.</p>
 <ul class="ticks"><li>3-year ceramic coating: £700–£1,000</li><li>5-year ceramic coating: £1,100–£1,200</li><li>Paint enhancement + 1-year protection: £300</li></ul>
 {btns(quote=False)}
-<div class="hero-strip">{img("30", eager=True)}</div></div>
+<div class="hero-strip"><picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{img("30", eager=True)}</picture></div></div>
 <div>{quote_form("Your personal quote is one tap away")}</div></div></section>
 <section class="block alt"><div class="wrap grid-2"><div>{reviews_html(2)}</div><div><h2>Studio address</h2>{nap_block()}{hours_table()}</div></div></section>""",
      crumbs=[("/instant-quote/", "Instant quote")], priority="0.9")

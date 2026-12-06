@@ -10,7 +10,7 @@
   --ivory:#F4EDE0; --text:#D6CFC2; --muted:#9A9387;
   --gold:#C9A96E; --gold-hi:#EBD7A7; --gold-lo:#9A7838;
   --line:rgba(201,169,110,.20); --line-2:rgba(255,255,255,.07);
-  --wa:#1C8A4B; --wa-hi:#22A158;
+  --wa:#157A41; --wa-hi:#1A8A4B;
   --gold-grad:linear-gradient(135deg,#F1DFB3 0%,#D5B678 38%,#B8955A 70%,#8F6E33 100%);
   --radius:16px; --wrap:1200px;
   --serif:'Cardo',Georgia,'Times New Roman',serif; --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
@@ -177,6 +177,7 @@ footer.site h3{color:var(--ivory);font-size:1.1rem}
 footer.site strong{color:var(--ivory)}
 footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px}
 footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin-bottom:6px}
+footer.site .legal a{text-decoration:underline}
 footer.site .legal{border-top:1px solid var(--line-2);margin-top:40px;padding-top:22px;font-size:.78rem;color:#7D776D}
 @media (max-width:900px){footer.site .cols{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){footer.site .cols{grid-template-columns:1fr}}
@@ -201,7 +202,7 @@ footer.site .legal{border-top:1px solid var(--line-2);margin-top:40px;padding-to
 .stamp{font-size:.76rem;color:var(--muted);padding-top:18px;padding-bottom:18px;letter-spacing:.04em}
 .hero.form-hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
 .hero-strip{margin-top:30px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.hero-strip img{width:100%;height:100%;object-fit:cover}
+.hero-strip picture,.hero-strip img{display:block;width:100%;height:100%;object-fit:cover}
 .area-line{display:block;font-weight:600;color:var(--gold-hi);margin:-4px 0 14px}
 .paintcheck{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:20px;padding:30px}
 .paintcheck h2{font-size:1.6rem}
@@ -223,3 +224,21 @@ footer.site .legal{border-top:1px solid var(--line-2);margin-top:40px;padding-to
   body.print-check main>*:not(.print-target){display:none!important}
   body.print-check .paintcheck .btn-row{display:none}
 }
+
+/* v3: round Adonai logo, Fabio avatar */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,169,110,.25),0 8px 20px -8px rgba(201,169,110,.45)}
+.brand .bt{display:flex;flex-direction:column;line-height:1}
+.brand .bt b{font:700 1.45rem var(--serif);letter-spacing:.16em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .bt small{font:600 .56rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.qwho{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.qwho img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#000;flex:none}
+.qwho .eyebrow{margin:0 0 4px}.qwho .eyebrow::before{display:none}
+.qwho small{font-size:.8rem;color:var(--muted)}
+.meet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.meet-img{border-radius:24px;overflow:hidden;background:radial-gradient(60% 50% at 50% 40%,rgba(201,169,110,.22),transparent 70%),#000;border:1px solid var(--line);box-shadow:var(--shadow)}
+.meet-img img{width:100%;height:auto}
+.hero-photo.avatar{background:radial-gradient(60% 50% at 50% 40%,rgba(201,169,110,.22),transparent 70%),#000}
+.hero-photo.avatar img{object-fit:contain}
+@media (max-width:860px){.meet{grid-template-columns:1fr;gap:28px}.meet-img{max-width:380px}}
+@media (max-width:420px){.brand .bt b{font-size:1.2rem}.brand img{width:44px;height:44px}}
