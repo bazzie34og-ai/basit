@@ -1,0 +1,274 @@
+{
+ "01": {
+  "slug": "ceramic-coating-grays-bentley-bentayga-studio",
+  "alt": "Black Bentley Bentayga after ceramic coating in our Grays detailing studio",
+  "w": 825,
+  "h": 1100,
+  "tw": 480,
+  "th": 640
+ },
+ "02": {
+  "slug": "ceramic-coating-mercedes-amg-g63-grays",
+  "alt": "Mercedes-AMG G63 with a gloss ceramic coating finish, Grays, Essex",
+  "w": 825,
+  "h": 1100,
+  "tw": 480,
+  "th": 640
+ },
+ "03": {
+  "slug": "ceramic-coating-audi-r8-spyder-essex",
+  "alt": "Black Audi R8 Spyder showing ceramic coating gloss under hexagon lights",
+  "w": 877,
+  "h": 1100,
+  "tw": 510,
+  "th": 640
+ },
+ "04": {
+  "slug": "paint-correction-ferrari-612-grays",
+  "alt": "Grey Ferrari 612 bonnet after paint correction, mirror reflections",
+  "w": 825,
+  "h": 1100,
+  "tw": 480,
+  "th": 640
+ },
+ "05": {
+  "slug": "paint-correction-aston-martin-db11-essex",
+  "alt": "Aston Martin DB11 Volante after machine polishing and paint correction",
+  "w": 877,
+  "h": 1100,
+  "tw": 510,
+  "th": 640
+ },
+ "06": {
+  "slug": "paint-correction-compound-stage-aston-martin",
+  "alt": "Aston Martin DB11 bonnet mid paint correction with polishing compound",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "07": {
+  "slug": "car-detailing-studio-grays-lotus-evora",
+  "alt": "Black Lotus Evora in the Adonai car detailing studio in Grays",
+  "w": 825,
+  "h": 1100,
+  "tw": 480,
+  "th": 640
+ },
+ "08": {
+  "slug": "ceramic-coating-jaguar-f-type-white-grays",
+  "alt": "White Jaguar F-Type after ceramic coating, Grays studio",
+  "w": 878,
+  "h": 1100,
+  "tw": 511,
+  "th": 640
+ },
+ "09": {
+  "slug": "jaguar-f-type-rear-gloss-detail-thurrock",
+  "alt": "Rear of a white Jaguar F-Type after a full gloss detail",
+  "w": 877,
+  "h": 1100,
+  "tw": 510,
+  "th": 640
+ },
+ "10": {
+  "slug": "ceramic-coating-jaguar-f-type-r-silver-essex",
+  "alt": "Silver Jaguar F-Type R with ceramic protection",
+  "w": 825,
+  "h": 1100,
+  "tw": 480,
+  "th": 640
+ },
+ "11": {
+  "slug": "ceramic-coating-porsche-cayman-gt4-grays",
+  "alt": "Yellow Porsche Cayman GT4 detailed and protected in Grays",
+  "w": 1038,
+  "h": 1100,
+  "tw": 604,
+  "th": 640
+ },
+ "12": {
+  "slug": "paint-enhancement-porsche-911-thurrock",
+  "alt": "Brown Porsche 911 after a paint enhancement detail",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "13": {
+  "slug": "car-detailing-grays-porsche-panamera-in-progress",
+  "alt": "Detailer working on a blue Porsche Panamera in the studio",
+  "w": 880,
+  "h": 1100,
+  "tw": 512,
+  "th": 640
+ },
+ "14": {
+  "slug": "porsche-panamera-after-detail-customer-photo",
+  "alt": "Customer's blue Porsche Panamera after detailing",
+  "w": 576,
+  "h": 432,
+  "tw": 576,
+  "th": 432
+ },
+ "15": {
+  "slug": "ceramic-coating-maserati-levante-suv-essex",
+  "alt": "Black Maserati Levante SUV after ceramic coating",
+  "w": 1100,
+  "h": 861,
+  "tw": 640,
+  "th": 501
+ },
+ "16": {
+  "slug": "interior-detailing-grays-maserati-red-leather",
+  "alt": "Maserati red leather interior after an interior treatment",
+  "w": 576,
+  "h": 965,
+  "tw": 382,
+  "th": 640
+ },
+ "17": {
+  "slug": "car-electronics-upgrade-digital-dash-essex",
+  "alt": "Digital instrument cluster being fitted to a Maserati",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "18": {
+  "slug": "brake-caliper-painting-grays-range-rover-orange",
+  "alt": "Grey Range Rover with orange painted brake calipers",
+  "w": 771,
+  "h": 1100,
+  "tw": 449,
+  "th": 640
+ },
+ "19": {
+  "slug": "range-rover-sport-svr-blue-gloss-detail",
+  "alt": "Blue Range Rover Sport SVR rear after a gloss detail",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "20": {
+  "slug": "ceramic-coating-range-rover-sport-black-thurrock",
+  "alt": "Black Range Rover Sport with ceramic coating reflections",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "21": {
+  "slug": "range-rover-sport-white-detail-essex",
+  "alt": "White Range Rover Sport after detailing",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "22": {
+  "slug": "range-rover-velar-grey-paint-correction",
+  "alt": "Grey Range Rover Velar rear after paint correction",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "23": {
+  "slug": "interior-protection-during-detailing-range-rover",
+  "alt": "Range Rover interior with seat and wheel covered during work",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "24": {
+  "slug": "ceramic-coating-prep-audi-a6-masked-grays",
+  "alt": "Black Audi A6 masked and prepared for ceramic coating",
+  "w": 618,
+  "h": 1100,
+  "tw": 360,
+  "th": 640
+ },
+ "25": {
+  "slug": "fabio-adonai-ceramic-coating-grays-owner",
+  "alt": "Fabio, owner of Adonai, finishing a black Audi",
+  "w": 576,
+  "h": 434,
+  "tw": 576,
+  "th": 434
+ },
+ "26": {
+  "slug": "adonai-ceramic-coating-grays-unit-2-direct-properties",
+  "alt": "Outside Unit 2, Direct Properties, Grays RM16 4LL",
+  "w": 576,
+  "h": 768,
+  "tw": 480,
+  "th": 640
+ },
+ "27": {
+  "slug": "ceramic-coating-bentley-continental-grays",
+  "alt": "Silver Bentley Continental in the Grays ceramic coating studio",
+  "w": 1393,
+  "h": 1129,
+  "tw": 640,
+  "th": 519
+ },
+ "28": {
+  "slug": "machine-polishing-paint-correction-grays",
+  "alt": "Machine polishing a car during paint correction",
+  "w": 720,
+  "h": 837,
+  "tw": 551,
+  "th": 640
+ },
+ "29": {
+  "slug": "fabio-with-audi-r8-adonai-grays",
+  "alt": "Fabio with a white Audi R8 after detailing",
+  "w": 720,
+  "h": 903,
+  "tw": 510,
+  "th": 640
+ },
+ "30": {
+  "slug": "ceramic-coating-audi-r8-white-grays",
+  "alt": "White Audi R8 front after ceramic coating",
+  "w": 720,
+  "h": 903,
+  "tw": 510,
+  "th": 640
+ },
+ "31": {
+  "slug": "interior-colour-change-seat-masked-essex",
+  "alt": "Car seat masked ready for interior colour change",
+  "w": 720,
+  "h": 960,
+  "tw": 480,
+  "th": 640
+ },
+ "32": {
+  "slug": "interior-colour-change-seat-prep-grays",
+  "alt": "Leather seat prepared for colour work",
+  "w": 720,
+  "h": 960,
+  "tw": 480,
+  "th": 640
+ },
+ "33": {
+  "slug": "interior-trim-colour-change-tools-grays",
+  "alt": "Interior trim pieces being refinished",
+  "w": 720,
+  "h": 960,
+  "tw": 480,
+  "th": 640
+ },
+ "34": {
+  "slug": "interior-trim-colour-change-yellow-essex",
+  "alt": "Interior trim refinished in yellow",
+  "w": 1050,
+  "h": 1400,
+  "tw": 480,
+  "th": 640
+ }
+}

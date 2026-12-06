@@ -1,0 +1,5 @@
+# Netlify: base directory = ceramic-coating-grays, the site is pre-built in website/
+# (rebuild with: cd generator && python3 build.py, then commit website/)
+[build]
+  publish = "website"
+  command = ""
