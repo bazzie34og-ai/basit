@@ -1,5 +1,5 @@
-/* Adonai Ceramic Coating Grays: menu, quote estimator (→ WhatsApp), paint check, area headline, GA4 key events.
-   Events (playbook #118): quote_click, quote_step1, form_lead, whatsapp_click, phone_click, paint_check. */
+/* Adonai Ceramic Coating Grays: menu, quote links (personal quote page), paint check, area headline, GA4 key events.
+   Events (playbook #118): quote_click, whatsapp_click, phone_click, paint_check. */
 (function () {
   var WA = '447979152568';
 
@@ -12,12 +12,33 @@
     } catch (e) {}
   }
 
+  // Header shadow once the page scrolls
+  var head = document.querySelector('header.site');
+  if (head) {
+    var onScroll = function () { head.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
   // Mobile menu
   var btn = document.querySelector('.menu-btn');
   var nav = document.querySelector('nav.main');
   if (btn && nav) btn.addEventListener('click', function () {
     var open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Quote links: tell the quote page which page (and area) the customer came from
+  var area = '';
+  try {
+    var q = new URLSearchParams(location.search).get('area');
+    if (q) area = q.replace(/[^A-Za-z \-']/g, '').trim().slice(0, 30);
+  } catch (e) {}
+  document.querySelectorAll('a[data-quote]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      u.searchParams.set('src', 'website:' + location.pathname + (area ? ' (' + area + ')' : ''));
+      a.href = u.toString();
+    } catch (e) {}
   });
 
   // Click tracking
@@ -27,88 +48,14 @@
     var h = a.getAttribute('href') || '';
     if (h.indexOf('tel:') === 0) track('phone_click', { link_url: h });
     else if (h.indexOf('wa.me') > -1) track('whatsapp_click', { link_url: h });
-    else if (h.indexOf('#quote') > -1 || h.indexOf('/instant-quote/') > -1) track('quote_click', { link_url: h });
+    else if (a.hasAttribute('data-quote') || h.indexOf('/instant-quote/') > -1) track('quote_click', { link_url: h });
   });
 
-  // Dynamic area line (playbook #62): ?area=Tilbury personalises the sub-headline and the form. H1 stays fixed for SEO.
-  try {
-    var q = new URLSearchParams(location.search).get('area');
-    if (q) {
-      var area = q.replace(/[^A-Za-z \-']/g, '').trim().slice(0, 30);
-      if (area) {
-        area = area.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        document.querySelectorAll('[data-area-line]').forEach(function (el) { el.textContent = 'Ceramic coating for drivers in ' + area + ' · studio in Grays'; el.hidden = false; });
-        document.querySelectorAll('[data-area-input]').forEach(function (el) { if (!el.value) el.value = area; });
-      }
-    }
-  } catch (e) {}
-
-  function radio(form, name) { var r = form.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
-
-  // Quote estimator
-  document.querySelectorAll('form.quote').forEach(function (form) {
-    var service = form.querySelector('[name=service]');
-    var ests = form.querySelectorAll('.estimate');
-    var paintOnly = form.querySelector('.paint-only');
-    var started = false;
-
-    function estimateText() {
-      var opt = service.options[service.selectedIndex];
-      if (!opt || !opt.value) return 'Pick a service to see the usual price range.';
-      var range = opt.getAttribute('data-range');
-      var paint = opt.getAttribute('data-paint') === '1';
-      var size = radio(form, 'size'), cond = radio(form, 'condition');
-      var txt = range ? 'Usual price: ' + range + '.' : 'Fabio will advise the right option.';
-      if (paint && range && range.indexOf('–') > -1) {
-        var score = (size.indexOf('SUV') > -1 ? 2 : size.indexOf('Small') > -1 ? 0 : 1) + (cond.indexOf('Heavy') > -1 ? 2 : cond.indexOf('Good') > -1 ? 0 : 1);
-        txt += score <= 1 ? ' Your answers point to the lower end.' : score >= 3 ? ' Your answers point to the upper end.' : ' Your answers point to the middle of the range.';
-      }
-      var adds = Array.prototype.map.call(form.querySelectorAll('input[name=addon]:checked'), function (c) { return c.value; });
-      if (adds.length) txt += ' Plus extras: ' + adds.join(', ') + '.';
-      return txt + ' Final price confirmed from photos.';
-    }
-    function update() {
-      var opt = service.options[service.selectedIndex];
-      if (paintOnly) paintOnly.hidden = !(opt && opt.getAttribute('data-paint') === '1');
-      var t = estimateText();
-      ests.forEach(function (el) { el.textContent = t; });
-    }
-    form.addEventListener('change', function () {
-      update();
-      if (!started && service.value) { started = true; track('quote_step1', { service: service.value }); }
-    });
-    update();
-
-    var next = form.querySelector('.to-step2'), back = form.querySelector('.to-step1');
-    if (next) next.addEventListener('click', function () {
-      if (!service.value) { service.focus(); return; }
-      form.classList.add('on2');
-      track('quote_step2_view', { service: service.value });
-      var f = form.querySelector('.step2 input'); if (f) f.focus();
-    });
-    if (back) back.addEventListener('click', function () { form.classList.remove('on2'); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = new FormData(form);
-      var adds = f.getAll('addon');
-      var lines = [
-        'Hi Fabio, I would like a quote from Adonai Ceramic Coating Grays.',
-        'Service: ' + (f.get('service') || '-'),
-        'Car: ' + (f.get('car') || '-') + ' (' + (f.get('size') || '-') + ')',
-        'Paint: ' + (f.get('condition') || '-'),
-        'Extras: ' + (adds.length ? adds.join(', ') : 'none'),
-        'Area: ' + (f.get('area') || '-'),
-        'Name: ' + (f.get('name') || '-'),
-        'Mobile: ' + (f.get('phone') || '-'),
-        'Drop-off: ' + (f.get('date') || 'flexible') + ', ' + (f.get('slot') || ''),
-        'Estimate seen: ' + estimateText(),
-        'Page: ' + location.pathname
-      ];
-      track('form_lead', { method: 'whatsapp_quote', service: f.get('service') || '' });
-      window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
-    });
-  });
+  // Dynamic area line (playbook #62): ?area=Tilbury personalises the sub-headline. H1 stays fixed for SEO.
+  if (area) {
+    area = area.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    document.querySelectorAll('[data-area-line]').forEach(function (el) { el.textContent = 'Ceramic coating for drivers in ' + area + ' · studio in Grays'; el.hidden = false; });
+  }
 
   // Paint check (playbook #31: dwell-time tool)
   document.querySelectorAll('.paintcheck').forEach(function (box) {

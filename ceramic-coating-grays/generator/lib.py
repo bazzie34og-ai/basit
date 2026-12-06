@@ -6,6 +6,7 @@ NAME = "Adonai Ceramic Coating Grays"
 TEL = "+447979152568"
 TEL_SHOW = "07979 152568"
 WA = "https://wa.me/447979152568"
+QUOTE_URL = "https://adonai-yourquote.pages.dev/"   # the personal quote page (instant price + booking)
 STREET = "Unit 2, Direct Properties"
 TOWN = "Grays"
 COUNTY = "Essex"
@@ -54,10 +55,15 @@ def wa_link(msg="Hi Fabio, I'd like a quote for ceramic coating in Grays."):
     return f"{WA}?text={quote(msg)}"
 
 
+def quote_link(cls="btn btn-gold", label="Get your instant quote"):
+    # main.js adds ?src=website:<page path> so the owner's alert shows which page the customer came from
+    return f'<a class="{cls}" href="{QUOTE_URL}?src=website" data-quote>{label} <span aria-hidden="true">→</span></a>'
+
+
 def btns(msg=None, quote=True):
-    q = '<a class="btn btn-line" href="#quote">Get a quote</a>' if quote else ""
-    return (f'<div class="btn-row"><a class="btn btn-wa" href="{wa_link(msg) if msg else wa_link()}">{ICON_WA} WhatsApp Fabio</a>'
-            f'<a class="btn btn-gold" href="tel:{TEL}">{ICON_PHONE} Call {TEL_SHOW}</a>{q}</div>')
+    return (f'<div class="btn-row">{quote_link()}'
+            f'<a class="btn btn-wa" href="{wa_link(msg) if msg else wa_link()}">{ICON_WA} WhatsApp Fabio</a>'
+            f'<a class="btn btn-line" href="tel:{TEL}">{ICON_PHONE} {TEL_SHOW}</a></div>')
 
 
 def biz_schema():
@@ -157,51 +163,21 @@ SERVICE_OPTIONS = [
 ADDONS = [("Interior treatment", "from £300"), ("Brake caliper colour change", "from £230"), ("Ambient lighting", "from £350")]
 
 
-def quote_form(title="Instant ceramic coating estimate", area="", service="", fid="quote"):
-    opts = '<option value="">Choose a service…</option>' + "".join(
-        f'<option value="{e(n)}" data-range="{e(r)}" data-paint="{1 if p else 0}"{" selected" if n == service else ""}>{e(n)}</option>'
-        for n, r, p in SERVICE_OPTIONS)
-    adds = "".join(f'<label class="chk"><input type="checkbox" name="addon" value="{e(n)} ({e(r)})"> {e(n)} <span class="muted">{e(r)}</span></label>' for n, r in ADDONS)
+def quote_form(title="Your instant ceramic coating quote", area="", service="", fid="quote"):
+    """Premium quote card. The price itself is built on the personal quote page (QUOTE_URL)."""
     offers = "".join(f'<li>{e(o)}</li>' for o in CONFIRMED_OFFERS)
-    return f'''<form class="quote" id="{fid}" action="{WA}" method="get" aria-label="Quote estimator">
-<span class="eyebrow">Free estimate · 2 quick steps · reply on WhatsApp</span>
+    return f'''<aside class="quote-card" id="{fid}" aria-label="Get your instant quote">
+<span class="eyebrow">Your personal quote · 30 seconds</span>
 <h2 class="qh">{e(title)}</h2>
-<div class="step1">
-<label for="{fid}-service">1. What do you need?</label>
-<select id="{fid}-service" name="service" required>{opts}</select>
-<fieldset class="seg"><legend>2. Car size</legend>
-<label><input type="radio" name="size" value="Small / hatchback"><span>Small</span></label>
-<label><input type="radio" name="size" value="Saloon / estate / coupe" checked><span>Medium</span></label>
-<label><input type="radio" name="size" value="Large SUV / 4x4"><span>SUV / 4x4</span></label></fieldset>
-<fieldset class="seg paint-only"><legend>3. Paint condition</legend>
-<label><input type="radio" name="condition" value="Good / new"><span>Good / new</span></label>
-<label><input type="radio" name="condition" value="Light swirls" checked><span>Light swirls</span></label>
-<label><input type="radio" name="condition" value="Heavy swirls / scratches"><span>Heavy marks</span></label></fieldset>
-<details class="addons"><summary>Add extras (optional)</summary>{adds}</details>
-<p class="estimate" aria-live="polite"></p>
-<button type="button" class="btn btn-gold to-step2" style="width:100%">See my estimate on WhatsApp →</button>
-</div>
-<div class="step2">
-<p class="estimate est2" aria-live="polite"></p>
-<div class="row">
-<div><label for="{fid}-name">Your name</label><input id="{fid}-name" name="name" autocomplete="name" required></div>
-<div><label for="{fid}-phone">Mobile number</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-</div>
-<div class="row">
-<div><label for="{fid}-car">Make and model</label><input id="{fid}-car" name="car" placeholder="e.g. BMW X5" autocomplete="off"></div>
-<div><label for="{fid}-area">Your area</label><input id="{fid}-area" name="area" value="{e(area)}" placeholder="e.g. Tilbury" data-area-input></div>
-</div>
-<label for="{fid}-date">Preferred drop-off</label>
-<div class="row"><input id="{fid}-date" name="date" type="date">
-<fieldset class="seg slim"><legend class="sr">Drop-off time</legend>
-<label><input type="radio" name="slot" value="Morning drop-off" checked><span>Morning</span></label>
-<label><input type="radio" name="slot" value="Afternoon drop-off"><span>Afternoon</span></label></fieldset></div>
-<button type="submit" class="btn btn-wa" style="width:100%;margin-top:14px">{ICON_WA} Send to Fabio on WhatsApp</button>
-<button type="button" class="btn btn-line to-step1" style="width:100%;margin-top:8px">Back</button>
-</div>
-<ul class="promise"><li>Price confirmed from your photos before any work starts</li><li>Nothing added without your OK</li>{offers}</ul>
-<p class="fine">Too busy for a form? <a href="{wa_link("Hi Fabio, here are 3 photos of my car for a ceramic coating price:")}">WhatsApp 3 photos of your paint</a> for a price range. Got a quote from another studio? Send it over and Fabio will tell you honestly what's included. Or call <a href="tel:{TEL}">{TEL_SHOW}</a>.</p>
-</form>'''
+<p class="qlead">Built for your car, live as you tap. No sign-up, no waiting for a call back.</p>
+<ol class="qsteps"><li><b>Choose the finish</b><span>Ceramic coating, correction, interior and more</span></li>
+<li><b>Your car and its paint</b><span>Size and condition set the price</span></li>
+<li><b>See your price, pick a day</b><span>Fabio confirms on WhatsApp</span></li></ol>
+{quote_link("btn btn-gold btn-lg")}
+<div class="qalt"><a class="btn btn-wa" href="{wa_link()}">{ICON_WA} WhatsApp</a><a class="btn btn-line" href="tel:{TEL}">{ICON_PHONE} Call</a></div>
+<ul class="promise"><li>Price confirmed before any work starts</li><li>Nothing added without your OK</li>{offers}</ul>
+<p class="fine">Prefer photos? <a href="{wa_link("Hi Fabio, here are 3 photos of my car for a ceramic coating price:")}">WhatsApp 3 photos of your paint</a> for a price range.</p>
+</aside>'''
 
 
 PAINT_CHECK = [
@@ -321,7 +297,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
     og = og_img or (SITE + "/img/brand/og-adonai-ceramic-coating-grays.jpg")
     navkey = nav_key or path
     navhtml = "".join(f'<li><a href="{p}"{" aria-current=" + chr(34) + "page" + chr(34) if p == navkey else ""}>{n}</a></li>' for p, n in NAV)
-    navhtml += '<li><a class="nav-cta" href="/instant-quote/">Instant quote</a></li>'
+    navhtml += f'<li><a class="nav-cta" href="{QUOTE_URL}?src=website" data-quote>Instant quote</a></li>'
     svc = "".join(f'<li><a href="{p}">{e(n)}</a></li>' for p, n in FOOTER_SERVICES)
     areas = "".join(f'<li><a href="{p}">Ceramic coating {e(n)}</a></li>' for p, n in AREAS)
     hours = "".join(f"<li>{d[:3]} {o}–{c}</li>" for d, o, c in HOURS)
@@ -335,7 +311,6 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}');</script>")
     stamp = f'<p class="stamp wrap">Updated {UPDATED_LABEL} · Prices and hours checked with Fabio</p>' if path not in ("/404.html",) else ""
     PAGES.append((path, priority))
-    quote_href = "#quote" if 'id="quote"' in body else "/instant-quote/"
     doc = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -351,12 +326,12 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 <meta property="article:modified_time" content="{MODIFIED}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="GB-THR"><meta name="geo.placename" content="Grays, Essex"><meta name="geo.position" content="{GEO_LAT};{GEO_LNG}"><meta name="ICBM" content="{GEO_LAT}, {GEO_LNG}">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#0B0B0C"><meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="{HERO_PRELOAD.get(path, '')}" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/cardo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {ga}
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":["/instant-quote/","/contact/","/ceramic-coating-prices-grays/"]}},"eagerness":"moderate"}}],"prefetch":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
@@ -366,7 +341,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span>Ceramic coating studio in Grays, Essex · Open 7 days · Falamos Português</span><span><a href="tel:{TEL}">{TEL_SHOW}</a> · <a href="{wa_link()}">WhatsApp</a></span></div></div>
 <header class="site"><div class="wrap">
-<a class="brand" href="/" aria-label="{NAME} home"><img src="/img/brand/adonai-logo-horizontal-dark-text.svg" alt="{NAME} logo" width="828" height="200"></a>
+<a class="brand" href="/" aria-label="{NAME} home"><img src="/img/brand/adonai-logo-horizontal-light-text.svg" alt="{NAME} logo" width="828" height="200"></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main" id="mainnav" aria-label="Main"><ul>{navhtml}</ul></nav>
 </div></header>
@@ -386,7 +361,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, og_img=None, priorit
 </div>
 <div class="legal">© 2026 {NAME}. Prices shown are typical ranges; Fabio confirms the exact price after inspecting the car. <a href="/privacy/">Privacy</a></div>
 </div></footer>
-<nav class="mbar" aria-label="Quick contact"><a href="tel:{TEL}">{ICON_PHONE}Call now</a><a class="wa" href="{wa_link()}">{ICON_WA}WhatsApp</a><a class="q" href="{quote_href}">{ICON_QUOTE}Instant quote</a></nav>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:{TEL}">{ICON_PHONE}Call now</a><a class="wa" href="{wa_link()}">{ICON_WA}WhatsApp</a><a class="q" href="{QUOTE_URL}?src=website" data-quote>{ICON_QUOTE}Instant quote</a></nav>
 <a class="wa-float" href="{wa_link()}" aria-label="Chat with {NAME} on WhatsApp" style="color:#fff">{ICON_WA}</a>
 <script src="/assets/main.js" defer></script>
 </body>

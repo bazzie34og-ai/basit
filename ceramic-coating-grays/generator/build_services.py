@@ -237,7 +237,7 @@ SERVICES = [
 
 COMMON_FAQS = [
     ("Where is the studio?", f"Unit 2, Direct Properties, Grays, Essex RM16 4LL. It's open 7 days; hours are shown at the bottom of every page."),
-    ("How do I get a price?", "Use the instant estimate on this page, or WhatsApp a few photos of the car to 07979 152568. Fabio replies with a price range and available dates."),
+    ("How do I get a price?", "Tap Get your instant quote on this page to build your price, or WhatsApp a few photos of the car to 07979 152568. Fabio replies with a price range and available dates."),
     ("Do you speak Portuguese?", "Sim. Fabio is originally from Brazil, so you can message in Portuguese or English."),
 ]
 
@@ -270,7 +270,7 @@ def service_body(s):
 <ul class="trust"><li>Owner-led: Fabio works on every car</li><li>Indoor studio, Grays RM16</li><li>Open 7 days</li></ul>
 {btns(f"Hi Fabio, I'd like a quote for {s['nav'].lower()}.", quote=False)}
 <div class="hero-strip">{img(s["photos"][0], eager=True)}</div></div>
-<div>{quote_form(f"Instant {s['nav'].lower()} estimate", service=s["quote_service"])}</div>
+<div>{quote_form(f"Your instant {s['nav'].lower()} quote")}</div>
 </div></section>
 <section class="block alt"><div class="wrap grid-2">
 <div><span class="eyebrow">Problems we fix</span><h2>Why people book {e(s["nav"].lower())} in Grays</h2><ul class="ticks">{pains}</ul></div>

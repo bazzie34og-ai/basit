@@ -123,7 +123,7 @@ def area_body(a):
 <p>{e(a["intro"])}</p>
 {btns(f"Hi Fabio, I'm in {a['name']} and I'd like a ceramic coating quote.", quote=False)}
 <div class="hero-strip">{img(a["photo"], eager=True)}</div></div>
-<div>{quote_form(f"Ceramic coating estimate for {a['name']}", area=a["name"], service="Ceramic coating – 3 years")}</div>
+<div>{quote_form(f"Your ceramic coating quote, {a['name']}")}</div>
 </div></section>
 <section class="block alt"><div class="wrap grid-2">
 <div><span class="eyebrow">Local driving</span><h2>Protecting paint around {e(a["name"])}</h2><p>{e(a["local"])}</p>

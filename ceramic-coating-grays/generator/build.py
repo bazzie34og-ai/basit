@@ -18,7 +18,7 @@ HOME_FAQ = [
  ("Do you offer PPF (paint protection film)?", "Not at the moment. Adonai specialises in ceramic coating, paint correction and detailing."),
  ("Can I wash my car after a ceramic coating?", "Yes, after the curing period Fabio tells you about at collection. Then a gentle hand wash is all it needs. See our guide on <a href=\"/blog/how-to-wash-a-ceramic-coated-car/\">washing a ceramic coated car</a>."),
  ("Do you coat SUVs and supercars?", "Yes. See <a href=\"/suv-ceramic-coating-essex/\">SUV ceramic coating</a> and <a href=\"/supercar-detailing-essex/\">supercar detailing</a>."),
- ("How do I book a ceramic coating in Grays?", "Use the instant estimate at the top of this page, or WhatsApp a few photos to 07979 152568. Fabio replies with a price range and available dates."),
+ ("How do I book a ceramic coating in Grays?", "Tap Get your instant quote at the top of this page to build your price, or WhatsApp a few photos to 07979 152568. Fabio replies with a price range and available dates."),
  ("Do you speak Portuguese?", "Sim, falamos Português. Fabio is originally from Brazil, so you can message him in Portuguese or English."),
 ]
 P0 = [
@@ -153,7 +153,7 @@ PRICE_FAQ = [
  ("What's included in the price?", "Wash, decontamination (iron remover and clay bar), machine polishing to suit your paint, panel wipe, the coating itself, curing time and aftercare advice."),
  ("Is there a cheaper option than a full ceramic coating?", "Yes: the paint enhancement at £300, a 1-stage machine polish with 1-year protection. It's a good choice if you want gloss and protection now and might coat later."),
  ("Do you charge more for SUVs?", "Large SUVs and 4x4s have more paint, so they usually sit at the top of each range."),
- ("How do I get an exact price?", "Send the make, model and a few photos of the paint on WhatsApp to 07979 152568, or use the quote form."),
+ ("How do I get an exact price?", "Tap Get your instant quote to build your price in 30 seconds, or send the make, model and a few photos of the paint on WhatsApp to 07979 152568."),
 ]
 prices_body = f'''
 <section class="hero"><div class="wrap">
@@ -260,14 +260,14 @@ page("/faq/", "Ceramic Coating FAQ | Adonai Ceramic Coating Grays",
 
 # ---------- INSTANT QUOTE (GBP booking link target, playbook #41, #122) ----------
 page("/instant-quote/", "Instant Ceramic Coating Quote Grays | Adonai",
-     "Get an instant ceramic coating estimate for your car in 2 quick steps, then send it to Fabio on WhatsApp. Studio in Grays, Essex. Open 7 days.",
+     "Get your personal ceramic coating quote in 30 seconds: pick the finish, your car and its paint, see your price and choose a day. Studio in Grays, Essex. Open 7 days.",
      f"""<section class="hero form-hero"><div class="wrap">
-<div><span class="eyebrow">Instant quote · 2 quick steps</span><h1>Instant Ceramic Coating Quote, Grays</h1><span class="area-line" data-area-line hidden></span>
-<p class="lead">Pick the service, your car's size and the paint condition to see the usual price range straight away. Then send it to Fabio on WhatsApp and he'll confirm the price and the next free dates.</p>
+<div><span class="eyebrow">Instant quote · 30 seconds</span><h1>Instant Ceramic Coating Quote, Grays</h1><span class="area-line" data-area-line hidden></span>
+<p class="lead">Pick the finish, your car and the paint condition and watch your price build live. Then choose a day, and Fabio confirms everything with you on WhatsApp.</p>
 <ul class="ticks"><li>3-year ceramic coating: £700–£1,000</li><li>5-year ceramic coating: £1,100–£1,200</li><li>Paint enhancement + 1-year protection: £300</li></ul>
 {btns(quote=False)}
 <div class="hero-strip">{img("30", eager=True)}</div></div>
-<div>{quote_form("Your instant estimate")}</div></div></section>
+<div>{quote_form("Your personal quote is one tap away")}</div></div></section>
 <section class="block alt"><div class="wrap grid-2"><div>{reviews_html(2)}</div><div><h2>Studio address</h2>{nap_block()}{hours_table()}</div></div></section>""",
      crumbs=[("/instant-quote/", "Instant quote")], priority="0.9")
 HERO_PRELOAD["/instant-quote/"] = "/img/" + PHOTOS["30"]["slug"] + "-640.webp"
@@ -290,7 +290,7 @@ build_blog()
 # ---------- PRIVACY + 404 ----------
 page("/privacy/", "Privacy | Adonai Ceramic Coating Grays", "How Adonai Ceramic Coating Grays handles your details.",
      f'''<section class="block"><div class="wrap article"><h1>Privacy</h1>
-<p>When you send a quote request, the form opens WhatsApp with your message. Your details go straight to Fabio on WhatsApp and are not stored on this website. We use them only to reply to you about your booking.</p>
+<p>Quotes are built on our personal quote page. When you send your details or book there, they go to Fabio so he can reply about your booking, and he may receive a notification when the quote page is opened. If you message on WhatsApp, your message goes straight to Fabio. We use your details only to reply to you about your booking.</p>
 <p>If analytics are switched on, this site uses Google Analytics to count visits and clicks. No other tracking is used.</p>
 <p>To ask about your data, contact {NAME}, {e(ADDR_ONE)}, on <a href="tel:{TEL}">{TEL_SHOW}</a>.</p></div></section>''',
      crumbs=[("/privacy/", "Privacy")], priority="0.2", robots="noindex,follow")
